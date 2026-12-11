@@ -43,6 +43,8 @@ class Yurume:
         s.zaman = 0.0
         s.bosta = 0.0    # ne kadar suredir hareketsiz
         s.sonraki = 4.0
+        s.egim = 0.0     # govdenin one egimi (radyan, IMU'dan). Burun yukari kalkiksa NEGATIF
+        s.kayma = 0.0    # agirligi yokus yukari kaydirma miktari (metre)
 
     def ayak_hedefleri(s):
         hedef = {}
@@ -80,10 +82,34 @@ class Yurume:
             for ad in hedef:
                 hedef[ad][2] -= 0.006 * math.sin(2 * math.pi * s.zaman / 3.5)
         for ad in hedef:
-            hedef[ad][0] += sallanma[0]; hedef[ad][1] += sallanma[1]
+            hedef[ad][0] += sallanma[0]; hedef[ad][1] += sallanma[1] + s.kayma
         return hedef
 
+    def agirlik_kaydir(s, dt):
+        """GOREV (Nehir yazacak): yokus yukari cikarken agirligi one kaydir.
+
+        Elindekiler:
+          s.egim     -> govdenin egimi, radyan (IMU olcer). Burun YUKARI kalkiksa NEGATIF.
+          YUKSEKLIK  -> govde merkezinin ayaklara gore yuksekligi (0.13 m)
+          s.kayma    -> senin ayarlayacagin deger (metre). Ayaklar bu kadar geri kayar,
+                        yani govde (agirlik) o kadar one gecer.
+          dt         -> bir adimin suresi (0.002 s)
+
+        Yapman gerekenler:
+          1. Agirlik ne kadar one kaymali? Yan taraftan bak: govde h yuksekliginde,
+             zemin theta kadar egik. Agirlik merkezini ayaklarin tam ustune getirmek
+             icin gereken yatay kayma = h * tan(theta). (theta'nin isaretine dikkat!)
+          2. Bu degeri -0.06 ile +0.06 metre arasinda sinirla (np.clip).
+          3. s.kayma'yi bu hedefe birden degil YAVASCA yaklastir (0.5 saniyede).
+             Ipucu: her adimda farkin kucuk bir kismini ekle -> (hedef - s.kayma) * dt / 0.5
+             Yavas olmazsa rampanin tepesinde Enki one devrilir.
+
+        Test:  python rampa_testi.py   ->  15, 20 ve 25 derecede "CIKTI" gormelisin.
+        """
+        pass   # <- bunu sil, kodunu buraya yaz
+
     def adim_at(s, d, dt):
+        s.agirlik_kaydir(dt)
         hareketli = abs(s.hiz) > 0.01 or abs(s.donus) > 0.01
         if hareketli and s.uyanik > 0.99:
             s.faz = (s.faz + dt / s.T) % 1.0

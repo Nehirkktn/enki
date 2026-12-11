@@ -1,7 +1,7 @@
-"""Enki - ahtapot-orumcek govde. Calistir:  mjpython enki_ahtapot.py
+"""Enki - ahtapot-orumcek govde. Calistir:  mjpython enki_ahtapot.py   (rampali parkur: --parkur)
 Ok tuslari: yukari/asagi = ileri/geri, sol/sag = don (basili tut)
 Enter = uyu / uyan     Page Up = el salla"""
-import time, pathlib, mujoco, mujoco.viewer
+import sys, time, math, pathlib, numpy as np, mujoco, mujoco.viewer
 from yurume import Yurume
 
 MODEL = pathlib.Path(__file__).with_name("ahtapot.xml")
@@ -9,7 +9,11 @@ YUKARI, ASAGI, SOL, SAG, ENTER, PAGE_UP = 265, 264, 263, 262, 257, 266
 
 
 def main():
-    m = mujoco.MjModel.from_xml_path(str(MODEL))
+    if "--parkur" in sys.argv:
+        from parkur import uc_rampa
+        m = uc_rampa()                         # solda 15, ortada 20, sagda 25 derece
+    else:
+        m = mujoco.MjModel.from_xml_path(str(MODEL))
     d = mujoco.MjData(m)
     y = Yurume()
     son_donus = [0.0]
@@ -32,6 +36,8 @@ def main():
             if y.donus and time.time() - son_donus[0] > 0.5:
                 y.donus = 0.0
             for _ in range(8):                       # 8 x 2 ms = 16 ms
+                R = d.xmat[govde].reshape(3, 3)
+                y.egim = math.asin(np.clip(R[2, 1], -1, 1))   # IMU: govdenin one egimi
                 y.adim_at(d, m.opt.timestep)
                 mujoco.mj_step(m, d)
             v.cam.lookat[:] = d.xpos[govde]
