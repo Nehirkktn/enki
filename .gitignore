@@ -36,3 +36,9 @@ data/sifre
 data/sifre_deneme.json
 data/kilit.*
 prompt_arena_form.txt
+
+# Kişisel çıktılar ve medya (repo herkese açık)
+Claude outputs/
+reel/
+docs/*.pdf
+docs/*.pptx

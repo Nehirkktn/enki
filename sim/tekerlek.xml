@@ -1,0 +1,48 @@
+<mujoco model="enki_tekerlekli">
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+  <default>
+    <geom friction="1.2 0.005 0.0001"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1"/>
+    <geom name="zemin" type="plane" size="10 10 0.1" rgba="0.3 0.3 0.35 1"/>
+    <body name="enki" pos="0 0 0.25">
+      <freejoint/>
+      <geom name="govde" type="sphere" size="0.105" mass="0.8" rgba="0.12 0.13 0.16 1"/>
+      <geom name="sol_goz" type="ellipsoid" size="0.012 0.005 0.016" pos="-0.03 -0.099 0.02" rgba="0.36 0.79 0.65 1" contype="0" conaffinity="0" mass="0.001"/>
+      <geom name="sag_goz" type="ellipsoid" size="0.012 0.005 0.016" pos="0.03 -0.099 0.02" rgba="0.36 0.79 0.65 1" contype="0" conaffinity="0" mass="0.001"/>
+      <body name="sol_uyluk" pos="-0.125 0 0">
+        <joint name="sol_kalca" type="hinge" axis="1 0 0" range="-90 90"/>
+        <geom type="capsule" fromto="0 0 0 0 0.06 -0.1" size="0.012" mass="0.05" rgba="0.36 0.36 0.4 1"/>
+        <body name="sol_baldir" pos="0 0.06 -0.1">
+          <joint name="sol_diz" type="hinge" axis="1 0 0" range="-150 150"/>
+          <geom type="capsule" fromto="0 0 0 0 -0.06 -0.1" size="0.012" mass="0.05" rgba="0.36 0.36 0.4 1"/>
+          <body name="sol_teker" pos="0 -0.06 -0.1">
+            <joint name="sol_tekerlek" type="hinge" axis="1 0 0" damping="0.002" armature="0.002"/>
+            <geom type="cylinder" size="0.045 0.012" euler="0 90 0" mass="0.06" rgba="0.94 0.62 0.15 1"/>
+          </body>
+        </body>
+      </body>
+      <body name="sag_uyluk" pos="0.125 0 0">
+        <joint name="sag_kalca" type="hinge" axis="1 0 0" range="-90 90"/>
+        <geom type="capsule" fromto="0 0 0 0 0.06 -0.1" size="0.012" mass="0.05" rgba="0.36 0.36 0.4 1"/>
+        <body name="sag_baldir" pos="0 0.06 -0.1">
+          <joint name="sag_diz" type="hinge" axis="1 0 0" range="-150 150"/>
+          <geom type="capsule" fromto="0 0 0 0 -0.06 -0.1" size="0.012" mass="0.05" rgba="0.36 0.36 0.4 1"/>
+          <body name="sag_teker" pos="0 -0.06 -0.1">
+            <joint name="sag_tekerlek" type="hinge" axis="1 0 0" damping="0.002" armature="0.002"/>
+            <geom type="cylinder" size="0.045 0.012" euler="0 90 0" mass="0.06" rgba="0.94 0.62 0.15 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="sol_kalca_m" joint="sol_kalca" kp="20" kv="0.5" forcerange="-2 2"/>
+    <position name="sag_kalca_m" joint="sag_kalca" kp="20" kv="0.5" forcerange="-2 2"/>
+    <position name="sol_diz_m" joint="sol_diz" kp="20" kv="0.5" forcerange="-2 2"/>
+    <position name="sag_diz_m" joint="sag_diz" kp="20" kv="0.5" forcerange="-2 2"/>
+    <motor name="sol_teker_m" joint="sol_tekerlek" ctrlrange="-0.3 0.3"/>
+    <motor name="sag_teker_m" joint="sag_tekerlek" ctrlrange="-0.3 0.3"/>
+  </actuator>
+</mujoco>

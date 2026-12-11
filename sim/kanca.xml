@@ -1,0 +1,37 @@
+<mujoco model="enki_kanca">
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+  <default>
+    <geom friction="1 0.005 0.0001"/>
+  </default>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1"/>
+    <geom name="zemin" type="plane" size="3 3 0.1" rgba="0.3 0.3 0.35 1"/>
+    <body name="enki" pos="0 0 0.2">
+      <freejoint/>
+      <geom name="govde" type="sphere" size="0.105" mass="0.8" rgba="0.12 0.13 0.16 1"/>
+      <geom name="sol_goz" type="ellipsoid" size="0.012 0.005 0.016" pos="-0.03 -0.099 0.02" rgba="0.36 0.79 0.65 1" contype="0" conaffinity="0" mass="0.001"/>
+      <geom name="sag_goz" type="ellipsoid" size="0.012 0.005 0.016" pos="0.03 -0.099 0.02" rgba="0.36 0.79 0.65 1" contype="0" conaffinity="0" mass="0.001"/>
+      <geom name="kuyruk" type="capsule" fromto="0 0.08 -0.06 0 0.2 -0.14" size="0.008" mass="0.02" rgba="0.36 0.36 0.4 1"/>
+      <body name="sol_tekerlek" pos="-0.13 0 0">
+        <joint name="sol_eksen" type="hinge" axis="1 0 0" damping="0.01"/>
+        <geom type="cylinder" size="0.02 0.01" euler="0 90 0" mass="0.02" rgba="0.94 0.62 0.15 1"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.17" size="0.008" mass="0.02" rgba="0.36 0.36 0.4 1"/>
+        <geom type="capsule" fromto="0 0 0 0 0 0.17" size="0.008" mass="0.02" rgba="0.36 0.36 0.4 1"/>
+        <geom type="capsule" fromto="0 0 0 0 0.17 0" size="0.008" mass="0.02" rgba="0.36 0.36 0.4 1"/>
+        <geom type="capsule" fromto="0 0 0 0 -0.17 0" size="0.008" mass="0.02" rgba="0.36 0.36 0.4 1"/>
+      </body>
+      <body name="sag_tekerlek" pos="0.13 0 0">
+        <joint name="sag_eksen" type="hinge" axis="1 0 0" damping="0.01"/>
+        <geom type="cylinder" size="0.02 0.01" euler="0 90 0" mass="0.02" rgba="0.94 0.62 0.15 1"/>
+        <geom type="capsule" fromto="0 0 0 0 0.12 -0.12" size="0.008" mass="0.02" rgba="0.36 0.36 0.4 1"/>
+        <geom type="capsule" fromto="0 0 0 0 -0.12 0.12" size="0.008" mass="0.02" rgba="0.36 0.36 0.4 1"/>
+        <geom type="capsule" fromto="0 0 0 0 0.12 0.12" size="0.008" mass="0.02" rgba="0.36 0.36 0.4 1"/>
+        <geom type="capsule" fromto="0 0 0 0 -0.12 -0.12" size="0.008" mass="0.02" rgba="0.36 0.36 0.4 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="sol_motor" joint="sol_eksen" kv="0.3" ctrlrange="-8 8" forcerange="-0.6 0.6"/>
+    <velocity name="sag_motor" joint="sag_eksen" kv="0.3" ctrlrange="-8 8" forcerange="-0.6 0.6"/>
+  </actuator>
+</mujoco>

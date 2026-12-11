@@ -1,0 +1,119 @@
+<mujoco model="dokunac_deneyi">
+  <option gravity="0 0 -9.81" timestep="0.001"/>
+  <visual><headlight ambient="0.4 0.4 0.4"/></visual>
+  <worldbody>
+    <light pos="0 -1 2" dir="0 0.5 -1"/>
+    <geom name="zemin" type="plane" size="1 1 0.1" rgba="0.3 0.3 0.35 1" contype="1" conaffinity="2"/>
+    <geom name="duvar" contype="1" conaffinity="2" type="box" pos="-0.03 0 0.4" size="0.03 0.08 0.08" rgba="0.12 0.13 0.16 1"/>
+    <geom name="cubuk" contype="1" conaffinity="2" type="cylinder" pos="0.07 0 0.35" euler="90 0 0" size="0.022 0.06" rgba="0.36 0.79 0.65 1"/>
+    <site name="taban_u" pos="0 0 0.413"/><site name="taban_a" pos="0 0 0.387"/>
+    <body name="kok" pos="0 0 0.4">
+<body name="omur0" pos="0 0 0">
+  <joint name="eklem0" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0130" rgba="0.22 0.24 0.28 1" mass="0.0060" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0117" size="0.0065 0.0065 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u0" pos="0.01 0 0.0104" size="0.002"/>
+  <site name="a0" pos="0.01 0 -0.0104" size="0.002"/>
+<body name="omur1" pos="0.02 0 0">
+  <joint name="eklem1" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0124" rgba="0.22 0.24 0.28 1" mass="0.0058" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0111" size="0.0062 0.0062 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u1" pos="0.01 0 0.0099" size="0.002"/>
+  <site name="a1" pos="0.01 0 -0.0099" size="0.002"/>
+<body name="omur2" pos="0.02 0 0">
+  <joint name="eklem2" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0118" rgba="0.22 0.24 0.28 1" mass="0.0056" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0106" size="0.0059 0.0059 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u2" pos="0.01 0 0.0094" size="0.002"/>
+  <site name="a2" pos="0.01 0 -0.0094" size="0.002"/>
+<body name="omur3" pos="0.02 0 0">
+  <joint name="eklem3" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0112" rgba="0.22 0.24 0.28 1" mass="0.0054" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0100" size="0.0056 0.0056 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u3" pos="0.01 0 0.0089" size="0.002"/>
+  <site name="a3" pos="0.01 0 -0.0089" size="0.002"/>
+<body name="omur4" pos="0.02 0 0">
+  <joint name="eklem4" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0105" rgba="0.22 0.24 0.28 1" mass="0.0051" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0095" size="0.0053 0.0053 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u4" pos="0.01 0 0.0084" size="0.002"/>
+  <site name="a4" pos="0.01 0 -0.0084" size="0.002"/>
+<body name="omur5" pos="0.02 0 0">
+  <joint name="eklem5" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0099" rgba="0.22 0.24 0.28 1" mass="0.0049" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0089" size="0.0050 0.0050 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u5" pos="0.01 0 0.0079" size="0.002"/>
+  <site name="a5" pos="0.01 0 -0.0079" size="0.002"/>
+<body name="omur6" pos="0.02 0 0">
+  <joint name="eklem6" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0093" rgba="0.22 0.24 0.28 1" mass="0.0047" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0084" size="0.0047 0.0047 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u6" pos="0.01 0 0.0074" size="0.002"/>
+  <site name="a6" pos="0.01 0 -0.0074" size="0.002"/>
+<body name="omur7" pos="0.02 0 0">
+  <joint name="eklem7" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0087" rgba="0.22 0.24 0.28 1" mass="0.0045" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0078" size="0.0043 0.0043 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u7" pos="0.01 0 0.0070" size="0.002"/>
+  <site name="a7" pos="0.01 0 -0.0070" size="0.002"/>
+<body name="omur8" pos="0.02 0 0">
+  <joint name="eklem8" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0081" rgba="0.22 0.24 0.28 1" mass="0.0043" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0073" size="0.0040 0.0040 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u8" pos="0.01 0 0.0065" size="0.002"/>
+  <site name="a8" pos="0.01 0 -0.0065" size="0.002"/>
+<body name="omur9" pos="0.02 0 0">
+  <joint name="eklem9" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0075" rgba="0.22 0.24 0.28 1" mass="0.0041" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0067" size="0.0037 0.0037 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u9" pos="0.01 0 0.0060" size="0.002"/>
+  <site name="a9" pos="0.01 0 -0.0060" size="0.002"/>
+<body name="omur10" pos="0.02 0 0">
+  <joint name="eklem10" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0068" rgba="0.22 0.24 0.28 1" mass="0.0039" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0062" size="0.0034 0.0034 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u10" pos="0.01 0 0.0055" size="0.002"/>
+  <site name="a10" pos="0.01 0 -0.0055" size="0.002"/>
+<body name="omur11" pos="0.02 0 0">
+  <joint name="eklem11" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0062" rgba="0.22 0.24 0.28 1" mass="0.0036" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0056" size="0.0031 0.0031 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u11" pos="0.01 0 0.0050" size="0.002"/>
+  <site name="a11" pos="0.01 0 -0.0050" size="0.002"/>
+<body name="omur12" pos="0.02 0 0">
+  <joint name="eklem12" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0056" rgba="0.22 0.24 0.28 1" mass="0.0034" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0051" size="0.0028 0.0028 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u12" pos="0.01 0 0.0045" size="0.002"/>
+  <site name="a12" pos="0.01 0 -0.0045" size="0.002"/>
+<body name="omur13" pos="0.02 0 0">
+  <joint name="eklem13" type="hinge" axis="0 1 0" range="-60 60" stiffness="0.01" damping="0.004" armature="0.0002"/>
+  <geom type="capsule" fromto="0 0 0 0.02 0 0" size="0.0050" rgba="0.22 0.24 0.28 1" mass="0.0032" contype="2" conaffinity="1" friction="0.6 0.005 0.0001"/>
+  <geom type="ellipsoid" pos="0.01 0 -0.0045" size="0.0025 0.0025 0.0015" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0"/>
+  <site name="u13" pos="0.01 0 0.0040" size="0.002"/>
+  <site name="a13" pos="0.01 0 -0.0040" size="0.002"/>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+</body>
+    </body>
+  </worldbody>
+  <tendon>
+    <spatial name="ust_kablo" width="0.0015" rgba="0.36 0.79 0.65 1"><site site="taban_u"/><site site="u0"/><site site="u1"/><site site="u2"/><site site="u3"/><site site="u4"/><site site="u5"/><site site="u6"/><site site="u7"/><site site="u8"/><site site="u9"/><site site="u10"/><site site="u11"/><site site="u12"/><site site="u13"/></spatial>
+    <spatial name="alt_kablo" width="0.0015" rgba="0.36 0.79 0.65 1"><site site="taban_a"/><site site="a0"/><site site="a1"/><site site="a2"/><site site="a3"/><site site="a4"/><site site="a5"/><site site="a6"/><site site="a7"/><site site="a8"/><site site="a9"/><site site="a10"/><site site="a11"/><site site="a12"/><site site="a13"/></spatial>
+  </tendon>
+  <actuator>
+    <position name="ust_motor" tendon="ust_kablo" kp="20" ctrlrange="0 1" ctrllimited="false" forcelimited="true" forcerange="-30 30"/>
+    <position name="alt_motor" tendon="alt_kablo" kp="20" ctrlrange="0 1" ctrllimited="false" forcelimited="true" forcerange="-30 30"/>
+  </actuator>
+</mujoco>

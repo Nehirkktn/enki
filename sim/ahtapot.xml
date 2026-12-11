@@ -1,0 +1,129 @@
+<mujoco model="enki_ahtapot">
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+  <visual><headlight ambient="0.35 0.35 0.35"/></visual>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1"/>
+    <geom name="zemin" type="plane" size="10 10 0.1" rgba="0.3 0.3 0.35 1"/>
+    <body name="enki" pos="0 0 0.16">
+      <freejoint/>
+      <geom name="govde" type="sphere" size="0.105" mass="0.8" rgba="0.12 0.13 0.16 1"/>
+      <geom type="ellipsoid" size="0.012 0.005 0.016" pos="-0.03 -0.099 0.02" rgba="0.36 0.79 0.65 1" contype="0" conaffinity="0" mass="0.001"/>
+      <geom type="ellipsoid" size="0.012 0.005 0.016" pos="0.03 -0.099 0.02" rgba="0.36 0.79 0.65 1" contype="0" conaffinity="0" mass="0.001"/>
+
+      <body name="on_sol" pos="-0.0707 -0.0707 -0.02" euler="0 0 225">
+        <joint name="on_sol_kalca" type="hinge" axis="0 0 1" range="-60 60" armature="0.005" damping="0.05"/>
+        <geom type="sphere" size="0.016" rgba="0.94 0.62 0.15 1" mass="0.02" contype="0" conaffinity="0"/>
+        <body pos="0.03 0 0">
+          <joint name="on_sol_omuz" type="hinge" axis="0 1 0" range="-60 150" armature="0.005" damping="0.05"/>
+          <geom type="capsule" fromto="0 0 0 0.09 0 0" size="0.013" rgba="0.22 0.24 0.28 1" mass="0.04" contype="0" conaffinity="0"/>
+          <body pos="0.09 0 0">
+            <joint name="on_sol_diz" type="hinge" axis="0 1 0" range="-30 170" armature="0.005" damping="0.05"/>
+            <geom type="sphere" size="0.013" rgba="0.94 0.62 0.15 1" mass="0.01" contype="0" conaffinity="0"/>
+            <geom type="capsule" fromto="0.0000 0 0.0000 0.0217 0 0.0132" size="0.0110" rgba="0.22 0.24 0.28 1" mass="0.0120" contype="0" conaffinity="0"/>
+            <geom type="capsule" fromto="0.0217 0 0.0132 0.0433 0 0.0214" size="0.0100" rgba="0.22 0.24 0.28 1" mass="0.0105" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0325 0 0.0083" size="0.0055 0.0055 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.0433 0 0.0214 0.0650 0 0.0231" size="0.0090" rgba="0.22 0.24 0.28 1" mass="0.0090" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0542 0 0.0142" size="0.0050 0.0050 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.0650 0 0.0231 0.0867 0 0.0186" size="0.0080" rgba="0.22 0.24 0.28 1" mass="0.0075" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0758 0 0.0136" size="0.0044 0.0044 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.0867 0 0.0186 0.1083 0 0.0099" size="0.0070" rgba="0.22 0.24 0.28 1" mass="0.0060" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0975 0 0.0080" size="0.0039 0.0039 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.1083 0 0.0099 0.1300 0 0.0000" size="0.0060" rgba="0.22 0.24 0.28 1" mass="0.0045" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.1192 0 -0.0004" size="0.0033 0.0033 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom name="on_sol_uc" type="sphere" pos="0.13 0 0" size="0.009" rgba="0.22 0.24 0.28 1" mass="0.005" friction="1.5 0.01 0.001"/>
+            <geom type="ellipsoid" pos="0.13 0 -0.004" size="0.013 0.013 0.004" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.001"/>
+          </body>
+        </body>
+      </body>
+      <body name="on_sag" pos="0.0707 -0.0707 -0.02" euler="0 0 315">
+        <joint name="on_sag_kalca" type="hinge" axis="0 0 1" range="-60 60" armature="0.005" damping="0.05"/>
+        <geom type="sphere" size="0.016" rgba="0.94 0.62 0.15 1" mass="0.02" contype="0" conaffinity="0"/>
+        <body pos="0.03 0 0">
+          <joint name="on_sag_omuz" type="hinge" axis="0 1 0" range="-60 150" armature="0.005" damping="0.05"/>
+          <geom type="capsule" fromto="0 0 0 0.09 0 0" size="0.013" rgba="0.22 0.24 0.28 1" mass="0.04" contype="0" conaffinity="0"/>
+          <body pos="0.09 0 0">
+            <joint name="on_sag_diz" type="hinge" axis="0 1 0" range="-30 170" armature="0.005" damping="0.05"/>
+            <geom type="sphere" size="0.013" rgba="0.94 0.62 0.15 1" mass="0.01" contype="0" conaffinity="0"/>
+            <geom type="capsule" fromto="0.0000 0 0.0000 0.0217 0 0.0132" size="0.0110" rgba="0.22 0.24 0.28 1" mass="0.0120" contype="0" conaffinity="0"/>
+            <geom type="capsule" fromto="0.0217 0 0.0132 0.0433 0 0.0214" size="0.0100" rgba="0.22 0.24 0.28 1" mass="0.0105" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0325 0 0.0083" size="0.0055 0.0055 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.0433 0 0.0214 0.0650 0 0.0231" size="0.0090" rgba="0.22 0.24 0.28 1" mass="0.0090" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0542 0 0.0142" size="0.0050 0.0050 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.0650 0 0.0231 0.0867 0 0.0186" size="0.0080" rgba="0.22 0.24 0.28 1" mass="0.0075" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0758 0 0.0136" size="0.0044 0.0044 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.0867 0 0.0186 0.1083 0 0.0099" size="0.0070" rgba="0.22 0.24 0.28 1" mass="0.0060" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0975 0 0.0080" size="0.0039 0.0039 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.1083 0 0.0099 0.1300 0 0.0000" size="0.0060" rgba="0.22 0.24 0.28 1" mass="0.0045" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.1192 0 -0.0004" size="0.0033 0.0033 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom name="on_sag_uc" type="sphere" pos="0.13 0 0" size="0.009" rgba="0.22 0.24 0.28 1" mass="0.005" friction="1.5 0.01 0.001"/>
+            <geom type="ellipsoid" pos="0.13 0 -0.004" size="0.013 0.013 0.004" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.001"/>
+          </body>
+        </body>
+      </body>
+      <body name="arka_sol" pos="-0.0707 0.0707 -0.02" euler="0 0 135">
+        <joint name="arka_sol_kalca" type="hinge" axis="0 0 1" range="-60 60" armature="0.005" damping="0.05"/>
+        <geom type="sphere" size="0.016" rgba="0.94 0.62 0.15 1" mass="0.02" contype="0" conaffinity="0"/>
+        <body pos="0.03 0 0">
+          <joint name="arka_sol_omuz" type="hinge" axis="0 1 0" range="-60 150" armature="0.005" damping="0.05"/>
+          <geom type="capsule" fromto="0 0 0 0.09 0 0" size="0.013" rgba="0.22 0.24 0.28 1" mass="0.04" contype="0" conaffinity="0"/>
+          <body pos="0.09 0 0">
+            <joint name="arka_sol_diz" type="hinge" axis="0 1 0" range="-30 170" armature="0.005" damping="0.05"/>
+            <geom type="sphere" size="0.013" rgba="0.94 0.62 0.15 1" mass="0.01" contype="0" conaffinity="0"/>
+            <geom type="capsule" fromto="0.0000 0 0.0000 0.0217 0 0.0132" size="0.0110" rgba="0.22 0.24 0.28 1" mass="0.0120" contype="0" conaffinity="0"/>
+            <geom type="capsule" fromto="0.0217 0 0.0132 0.0433 0 0.0214" size="0.0100" rgba="0.22 0.24 0.28 1" mass="0.0105" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0325 0 0.0083" size="0.0055 0.0055 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.0433 0 0.0214 0.0650 0 0.0231" size="0.0090" rgba="0.22 0.24 0.28 1" mass="0.0090" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0542 0 0.0142" size="0.0050 0.0050 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.0650 0 0.0231 0.0867 0 0.0186" size="0.0080" rgba="0.22 0.24 0.28 1" mass="0.0075" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0758 0 0.0136" size="0.0044 0.0044 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.0867 0 0.0186 0.1083 0 0.0099" size="0.0070" rgba="0.22 0.24 0.28 1" mass="0.0060" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0975 0 0.0080" size="0.0039 0.0039 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.1083 0 0.0099 0.1300 0 0.0000" size="0.0060" rgba="0.22 0.24 0.28 1" mass="0.0045" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.1192 0 -0.0004" size="0.0033 0.0033 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom name="arka_sol_uc" type="sphere" pos="0.13 0 0" size="0.009" rgba="0.22 0.24 0.28 1" mass="0.005" friction="1.5 0.01 0.001"/>
+            <geom type="ellipsoid" pos="0.13 0 -0.004" size="0.013 0.013 0.004" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.001"/>
+          </body>
+        </body>
+      </body>
+      <body name="arka_sag" pos="0.0707 0.0707 -0.02" euler="0 0 45">
+        <joint name="arka_sag_kalca" type="hinge" axis="0 0 1" range="-60 60" armature="0.005" damping="0.05"/>
+        <geom type="sphere" size="0.016" rgba="0.94 0.62 0.15 1" mass="0.02" contype="0" conaffinity="0"/>
+        <body pos="0.03 0 0">
+          <joint name="arka_sag_omuz" type="hinge" axis="0 1 0" range="-60 150" armature="0.005" damping="0.05"/>
+          <geom type="capsule" fromto="0 0 0 0.09 0 0" size="0.013" rgba="0.22 0.24 0.28 1" mass="0.04" contype="0" conaffinity="0"/>
+          <body pos="0.09 0 0">
+            <joint name="arka_sag_diz" type="hinge" axis="0 1 0" range="-30 170" armature="0.005" damping="0.05"/>
+            <geom type="sphere" size="0.013" rgba="0.94 0.62 0.15 1" mass="0.01" contype="0" conaffinity="0"/>
+            <geom type="capsule" fromto="0.0000 0 0.0000 0.0217 0 0.0132" size="0.0110" rgba="0.22 0.24 0.28 1" mass="0.0120" contype="0" conaffinity="0"/>
+            <geom type="capsule" fromto="0.0217 0 0.0132 0.0433 0 0.0214" size="0.0100" rgba="0.22 0.24 0.28 1" mass="0.0105" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0325 0 0.0083" size="0.0055 0.0055 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.0433 0 0.0214 0.0650 0 0.0231" size="0.0090" rgba="0.22 0.24 0.28 1" mass="0.0090" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0542 0 0.0142" size="0.0050 0.0050 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.0650 0 0.0231 0.0867 0 0.0186" size="0.0080" rgba="0.22 0.24 0.28 1" mass="0.0075" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0758 0 0.0136" size="0.0044 0.0044 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.0867 0 0.0186 0.1083 0 0.0099" size="0.0070" rgba="0.22 0.24 0.28 1" mass="0.0060" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.0975 0 0.0080" size="0.0039 0.0039 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom type="capsule" fromto="0.1083 0 0.0099 0.1300 0 0.0000" size="0.0060" rgba="0.22 0.24 0.28 1" mass="0.0045" contype="0" conaffinity="0"/>
+            <geom type="ellipsoid" pos="0.1192 0 -0.0004" size="0.0033 0.0033 0.002" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.0005"/>
+            <geom name="arka_sag_uc" type="sphere" pos="0.13 0 0" size="0.009" rgba="0.22 0.24 0.28 1" mass="0.005" friction="1.5 0.01 0.001"/>
+            <geom type="ellipsoid" pos="0.13 0 -0.004" size="0.013 0.013 0.004" rgba="0.85 0.45 0.55 1" contype="0" conaffinity="0" mass="0.001"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="on_sol_kalca_m" joint="on_sol_kalca" kp="30" kv="0.3" forcerange="-3 3"/>
+    <position name="on_sol_omuz_m" joint="on_sol_omuz" kp="30" kv="0.3" forcerange="-3 3"/>
+    <position name="on_sol_diz_m" joint="on_sol_diz" kp="30" kv="0.3" forcerange="-3 3"/>
+    <position name="on_sag_kalca_m" joint="on_sag_kalca" kp="30" kv="0.3" forcerange="-3 3"/>
+    <position name="on_sag_omuz_m" joint="on_sag_omuz" kp="30" kv="0.3" forcerange="-3 3"/>
+    <position name="on_sag_diz_m" joint="on_sag_diz" kp="30" kv="0.3" forcerange="-3 3"/>
+    <position name="arka_sol_kalca_m" joint="arka_sol_kalca" kp="30" kv="0.3" forcerange="-3 3"/>
+    <position name="arka_sol_omuz_m" joint="arka_sol_omuz" kp="30" kv="0.3" forcerange="-3 3"/>
+    <position name="arka_sol_diz_m" joint="arka_sol_diz" kp="30" kv="0.3" forcerange="-3 3"/>
+    <position name="arka_sag_kalca_m" joint="arka_sag_kalca" kp="30" kv="0.3" forcerange="-3 3"/>
+    <position name="arka_sag_omuz_m" joint="arka_sag_omuz" kp="30" kv="0.3" forcerange="-3 3"/>
+    <position name="arka_sag_diz_m" joint="arka_sag_diz" kp="30" kv="0.3" forcerange="-3 3"/>
+  </actuator>
+</mujoco>
