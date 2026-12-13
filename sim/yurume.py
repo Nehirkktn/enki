@@ -106,7 +106,9 @@ class Yurume:
 
         Test:  python rampa_testi.py   ->  15, 20 ve 25 derecede "CIKTI" gormelisin.
         """
-        pass   # <- bunu sil, kodunu buraya yaz
+        hedef = -YUKSEKLIK * math.tan(s.egim)
+        hedef = np.clip(hedef, -0.06, 0.06)
+        s.kayma += (hedef - s.kayma) * dt / 0.5
 
     def adim_at(s, d, dt):
         s.agirlik_kaydir(dt)
