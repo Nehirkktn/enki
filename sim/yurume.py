@@ -83,6 +83,7 @@ class Yurume:
                 hedef[ad][2] -= 0.006 * math.sin(2 * math.pi * s.zaman / 3.5)
         for ad in hedef:
             hedef[ad][0] += sallanma[0]; hedef[ad][1] += sallanma[1] + s.kayma
+            hedef[ad][2] += hedef[ad][1] * math.tan(s.egim)
         return hedef
 
     def agirlik_kaydir(s, dt):
