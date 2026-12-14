@@ -1,4 +1,6 @@
-import math, random, numpy as np
+import math, random, sys, pathlib, numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from beyin.yumusak import YumusakEklem
 
 R_HIP, Z_HIP, C, L1, L2 = 0.10, -0.02, 0.03, 0.09, 0.13
 BACAKLAR = [("on_sol", 225), ("on_sag", 315), ("arka_sol", 135), ("arka_sag", 45)]
@@ -48,6 +50,8 @@ class Yurume:
         s.sonraki = 4.0
         s.egim = 0.0     # govdenin one egimi (radyan, IMU'dan). Burun yukari kalkiksa NEGATIF
         s.kayma = 0.0    # agirligi yokus yukari kaydirma miktari (metre)
+        s.max_hiz = 6.0  # eklem hiz siniri (rad/s), MG996R ~7
+        s.eklemler = None
 
     def ayak_hedefleri(s):
         hedef = {}
@@ -152,4 +156,7 @@ class Yurume:
                         q[i + 2] = 1.6 + 0.9 * math.sin(4 * t)
         s.uyanik = np.clip(s.uyanik + (-dt if s.uyu else dt) / 1.5, 0, 1)
         w = 0.5 - 0.5 * math.cos(math.pi * s.uyanik)   # yumusak gecis
-        d.ctrl[:] = w * q + (1 - w) * UYKU
+        hedef_q = w * q + (1 - w) * UYKU
+        if s.eklemler is None:
+            s.eklemler = [YumusakEklem(a, s.max_hiz) for a in hedef_q]
+        d.ctrl[:] = [e.guncelle(a, dt) for e, a in zip(s.eklemler, hedef_q)]
