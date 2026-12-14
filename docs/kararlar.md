@@ -13,3 +13,9 @@
 - Servoları koruma: yavaş ve yumuşak hareket, karşı taraf yatağı, 6.0 V besleme, otururken güç kesme.
 - Kontrol: ESP32-C3 + PCA9685 (16 kanal). Masa testi: 12 V 10 A adaptör + 10 A düşürücü, servolar bağlanmadan önce 6.0 V'a ayarlanacak.
 - Güçlü servolar (TD-8120MG) tırmanma aşamasında, sadece omuz ve dizlere.
+
+## Batarya (2026-12-14)
+- Seçim: 3S 11.1V 2200 mAh LiPo + A3 Compact 2-3S şarj aleti + yanmaz LiPo çantası.
+- Neden 3S: 12 V adaptöre yakın, aynı 10 A düşürücü (6.0 V) kullanılır.
+- Zamanlama: kablosuz yürüme aşamasında alınacak; o zamana kadar 12 V adaptör.
+- Not: 10 A düşürücü tepe akımlarda yetmezse ön/arka bacaklar için ikinci düşürücü.
