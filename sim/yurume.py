@@ -17,6 +17,9 @@ def ik(px, py, pz, aci):
     q1 = math.atan2(ly, lx)
     r = math.hypot(lx, ly) - C
     h = Z_HIP - pz                      # kalcanin ne kadar altinda
+    D, MAX = math.hypot(r, h), 0.95 * (L1 + L2)   # bacak tam gerilmesin
+    if D > MAX:
+        r, h = r * MAX / D, h * MAX / D
     D2 = r * r + h * h
     c3 = np.clip((D2 - L1 * L1 - L2 * L2) / (2 * L1 * L2), -1, 1)
     q3 = math.acos(c3)
